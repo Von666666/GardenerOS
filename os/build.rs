@@ -41,5 +41,11 @@ app_{0}_start:
     .incbin "{2}{1}.bin"
 app_{0}_end:"#, idx, app, TARGET_PATH)?;
     }
+    writeln!(f, r#"
+    .global _app_names
+_app_names:"#)?;
+    for app in apps.iter() {
+        writeln!(f, r#"    .string "{}""#, app)?;
+    }
     Ok(())
 }
